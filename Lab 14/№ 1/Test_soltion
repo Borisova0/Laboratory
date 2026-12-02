@@ -1,0 +1,28 @@
+import unittest
+from solution import rectangle_area
+
+class RectangleTests(unittest.TestCase):
+
+    def test_normal(self):
+        self.assertEqual(rectangle_area(4, 5), 20)
+
+    def test_square(self):
+        self.assertEqual(rectangle_area(3, 3), 9)
+
+    def test_zero(self):
+        with self.assertRaises(ValueError):
+            rectangle_area(0, 5)
+
+    def test_negative(self):
+        with self.assertRaises(ValueError):
+            rectangle_area(-2, 5)
+
+    def test_decimal(self):
+        self.assertAlmostEqual(rectangle_area(2.5, 4), 10)
+
+    def test_large_side(self):
+        with self.assertRaises(ValueError):
+            rectangle_area(101, 5)
+
+if __name__ == "__main__":
+    unittest.main()
