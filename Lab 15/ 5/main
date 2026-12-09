@@ -1,0 +1,114 @@
+import json
+from pathlib import Path
+
+FILE = Path(__file__).with_name("sample_data.json")
+
+
+def load_products():
+    if FILE.exists():
+        with open(FILE, "r", encoding="utf-8") as f:
+            return json.load(f)
+    return []
+
+
+def save_products(products):
+    with open(FILE, "w", encoding="utf-8") as f:
+        json.dump(products, f, ensure_ascii=False, indent=4)
+
+
+def add_product(products, name, price, quantity):
+    if not name.strip() or price < 0 or quantity < 0:
+        raise ValueError("Некорректные данные товара")
+
+    products.append({
+        "name": name,
+        "price": price,
+        "quantity": quantity
+    })
+
+
+def search_product(products, name):
+    for product in products:
+        if product["name"].lower() == name.lower():
+            return product
+    return None
+
+
+def total_cost(products):
+    return sum(p["price"] * p["quantity"] for p in products)
+
+
+def show_products(products):
+    if not products:
+        print("Каталог пуст")
+
+    for p in products:
+        print(p["name"], p["price"], "тг,", p["quantity"], "шт.")
+
+
+def main():
+    products = load_products()
+
+    while True:
+        print("\n--- Каталог товаров ---")
+        print("1. Показать товары")
+        print("2. Добавить товар")
+        print("3. Найти товар")
+        print("4. Проверить наличие")
+        print("5. Общая стоимость остатков")
+        print("6. Самый дорогой товар")
+        print("0. Выход")
+
+        choice = input("Выберите действие: ")
+
+        if choice == "1":
+            show_products(products)
+
+        elif choice == "2":
+            try:
+                name = input("Название: ")
+                price = int(input("Цена: "))
+                quantity = int(input("Количество: "))
+                add_product(products, name, price, quantity)
+                save_products(products)
+                print("Товар добавлен")
+            except ValueError:
+                print("Ошибка: неверные данные")
+
+        elif choice == "3":
+            name = input("Название товара: ")
+            product = search_product(products, name)
+            if product:
+                print(product)
+            else:
+                print("Товар не найден")
+
+        elif choice == "4":
+            name = input("Название товара: ")
+            product = search_product(products, name)
+            if product and product["quantity"] > 0:
+                print("Товар в наличии")
+            else:
+                print("Товара нет в наличии")
+
+        elif choice == "5":
+            print("Общая стоимость:", total_cost(products), "тг")
+
+        elif choice == "6":
+            if products:
+                product = max(products, key=lambda p: p["price"])
+                print("Самый дорогой товар:", product["name"])
+                print("Цена:", product["price"], "тг")
+            else:
+                print("Каталог пуст")
+
+        elif choice == "0":
+            print("Программа завершена")
+            break
+
+        else:
+            print("Неверный выбор")
+
+
+if __name__ == "__main__":
+    main()
