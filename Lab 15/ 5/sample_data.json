@@ -1,0 +1,27 @@
+[
+    {
+        "name": "Ноутбук",
+        "price": 250000,
+        "quantity": 3
+    },
+    {
+        "name": "Мышь",
+        "price": 5000,
+        "quantity": 10
+    },
+    {
+        "name": "Клавиатура",
+        "price": 15000,
+        "quantity": 5
+    },
+    {
+        "name": "Наушники",
+        "price": 12000,
+        "quantity": 0
+    },
+    {
+        "name": "Монитор",
+        "price": 85000,
+        "quantity": 4
+    }
+]
